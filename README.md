@@ -71,7 +71,12 @@ npx supabase link --project-ref <project-ref>
 npm run db:push
 ```
 
-GitHub Actions는 `main` 브랜치에서 마이그레이션을 배포합니다. 배포를 사용하기 전에 아래 repository secrets를 설정해야 합니다.
+GitHub Actions는 브랜치별로 다른 Supabase 프로젝트에 마이그레이션을 배포합니다.
+
+- `develop` 브랜치에 merge되면 `development` GitHub Environment의 secret으로 DEV DB에 배포합니다.
+- `main` 브랜치에 merge되면 `production` GitHub Environment의 secret으로 PROD DB에 배포합니다.
+
+배포를 사용하기 전에 GitHub Environments `development`, `production`을 만들고, 각 Environment에 아래 secrets를 설정해야 합니다.
 
 - `SUPABASE_ACCESS_TOKEN`
 - `SUPABASE_PROJECT_REF`

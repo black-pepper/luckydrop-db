@@ -4,6 +4,9 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
+.npm/
+.supabase/
+
 .env
 .env.*
 !.env.example
@@ -14,4 +17,3 @@ supabase/.temp/
 supabase/.env
 supabase/.env.*
 supabase/.cache/
-
