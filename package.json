@@ -1,0 +1,33 @@
+{
+  "name": "luckydrop-db",
+  "version": "1.0.0",
+  "description": "Supabase database schema and migration management for LuckyDrop.",
+  "private": true,
+  "scripts": {
+    "db:start": "supabase start",
+    "db:stop": "supabase stop",
+    "db:reset": "supabase db reset",
+    "db:diff": "supabase db diff",
+    "db:new": "supabase migration new",
+    "db:push": "supabase db push",
+    "db:list": "supabase migration list"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/black-pepper/luckydrop-db.git"
+  },
+  "keywords": [
+    "supabase",
+    "postgres",
+    "migrations"
+  ],
+  "author": "",
+  "license": "UNLICENSED",
+  "bugs": {
+    "url": "https://github.com/black-pepper/luckydrop-db/issues"
+  },
+  "homepage": "https://github.com/black-pepper/luckydrop-db#readme",
+  "devDependencies": {
+    "supabase": "^2.107.0"
+  }
+}
