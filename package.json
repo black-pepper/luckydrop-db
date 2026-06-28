@@ -4,13 +4,17 @@
   "description": "Supabase database schema and migration management for LuckyDrop.",
   "private": true,
   "scripts": {
-    "db:start": "supabase start",
+    "db:start": "supabase start --exclude analytics,edge-runtime,functions,imgproxy,inbucket,kong,meta,realtime,rest,storage,studio,vector",
+    "db:start:full": "supabase start",
     "db:stop": "supabase stop",
+    "db:stop:clean": "supabase stop --no-backup",
     "db:reset": "supabase db reset",
     "db:diff": "supabase db diff",
     "db:new": "supabase migration new",
     "db:push": "supabase db push",
-    "db:list": "supabase migration list"
+    "db:list": "supabase migration list",
+    "db:space": "docker system df -v",
+    "db:clean:docker": "supabase stop --no-backup; docker image ls --format '{{.Repository}} {{.ID}}' | awk '$1 ~ /^public\\.ecr\\.aws\\/supabase\\// { print $2 }' | sort -u | xargs -r docker rmi"
   },
   "repository": {
     "type": "git",
