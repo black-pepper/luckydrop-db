@@ -1,5 +1,4 @@
 -- Run against the local reset database with supabase db query --local --file.
-BEGIN;
 DO $$
 DECLARE
   owner_id bigint;
@@ -12,6 +11,7 @@ DECLARE
   rejected boolean;
   code_number integer := 0;
 BEGIN
+  BEGIN
   INSERT INTO public.users DEFAULT VALUES RETURNING id INTO owner_id;
   FOR period IN SELECT * FROM (VALUES
     (NULL::timestamptz, NULL::timestamptz),
@@ -61,5 +61,7 @@ BEGIN
     VALUES (box_id, 'period-test', 'participant', 1) RETURNING id INTO invitation_id;
   INSERT INTO public.messages (content_id, invitation_code_id, body)
     VALUES (box_id, invitation_id, 'message');
+  RAISE SQLSTATE 'P0002';
+  EXCEPTION WHEN SQLSTATE 'P0002' THEN NULL;
+  END;
 END $$;
-ROLLBACK;
