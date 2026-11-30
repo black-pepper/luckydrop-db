@@ -5,7 +5,7 @@ ALTER TABLE public.contents
   ADD CONSTRAINT contents_messagebox_fields_check CHECK (
     type <> 'MESSAGEBOX' OR (
       user_id IS NOT NULL AND code IS NOT NULL AND description IS NOT NULL
-      AND start_at IS NOT NULL AND end_at IS NOT NULL AND start_at < end_at
+      AND (start_at IS NULL OR end_at IS NULL OR start_at < end_at)
     )
   );
 CREATE TABLE public.messages (

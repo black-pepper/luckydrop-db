@@ -34,6 +34,12 @@ npm run db:start:full
 npm run db:reset
 ```
 
+기간 제약 회귀 검사를 실행합니다. 테스트 데이터는 트랜잭션으로 롤백됩니다.
+
+```bash
+npm run db:test
+```
+
 로컬 스택을 중지합니다.
 
 ```bash

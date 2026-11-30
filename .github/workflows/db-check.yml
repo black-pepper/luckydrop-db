@@ -41,6 +41,9 @@ jobs:
       - name: Reset database
         run: npm run db:reset
 
+      - name: Test message period constraints
+        run: npm run db:test
+
       - name: Stop Supabase
         if: always()
         run: npx supabase stop
