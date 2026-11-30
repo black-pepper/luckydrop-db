@@ -9,7 +9,6 @@
     "db:stop": "supabase stop",
     "db:stop:clean": "supabase stop --no-backup",
     "db:reset": "supabase db reset",
-    "db:test": "supabase db query --local --file supabase/tests/messagebox_period.sql",
     "db:diff": "supabase db diff",
     "db:new": "supabase migration new",
     "db:push": "supabase db push",
