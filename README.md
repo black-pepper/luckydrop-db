@@ -16,10 +16,16 @@ LuckyDrop의 Supabase 데이터베이스 스키마와 마이그레이션을 관�
 npm ci
 ```
 
-로컬 Supabase 스택을 시작합니다.
+로컬 DB를 시작합니다.
 
 ```bash
 npm run db:start
+```
+
+전체 로컬 Supabase 스택이 필요하면 아래 명령을 사용합니다.
+
+```bash
+npm run db:start:full
 ```
 
 마이그레이션과 seed 데이터를 기준으로 로컬 데이터베이스를 초기화합니다.
@@ -32,6 +38,19 @@ npm run db:reset
 
 ```bash
 npm run db:stop
+```
+
+로컬 데이터까지 삭제하며 중지합니다.
+
+```bash
+npm run db:stop:clean
+```
+
+Docker 사용량을 확인하거나 Supabase Docker 리소스를 정리합니다.
+
+```bash
+npm run db:space
+npm run db:clean:docker
 ```
 
 제한된 환경에서 CLI가 홈 디렉터리 아래에 캐시 디렉터리를 만들 수 없다면 명령 앞에 `HOME=/tmp`를 붙여 실행합니다.
